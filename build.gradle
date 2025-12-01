@@ -1,0 +1,25 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.duyvhh'
+version = '1.0-SNAPSHOT'
+def springData = '4.0.0'
+def jackson = '3.0.2'
+def jedis = '7.1.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation platform('org.springframework.boot:spring-boot-dependencies:4.0.0')
+
+    implementation('org.springframework.boot:spring-boot-starter-test')
+    implementation "org.springframework.data:spring-data-redis:$springData"
+    implementation "org.springframework.data:spring-data-commons:$springData"
+
+    implementation "tools.jackson.core:jackson-core:$jackson"
+    implementation "tools.jackson.core:jackson-databind:$jackson"
+    implementation "redis.clients:jedis:$jedis"
+}
